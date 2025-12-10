@@ -20,8 +20,21 @@ builder.Services.AddScoped<RoleRepository>();
 builder.Services.AddScoped<UserRepository>();
 builder.Services.AddScoped<UserRoleRepository>();
 builder.Services.AddScoped<CustomerRepo>();
+builder.Services.Configure<IdentityOptions>(options =>
+
+{
+
+    // Lockout settings (set to exercise requirements: 5 each) 
+
+    options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(5);
+    options.Lockout.MaxFailedAccessAttempts = 5;
+
+});
 
 var app = builder.Build();
+app.UseCors(builder => builder.WithOrigins("https://angularfrontend.com")
+   .AllowAnyMethod()
+   .AllowAnyHeader());
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
